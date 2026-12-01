@@ -42,6 +42,7 @@ int main()
 {
     struct Imovel imoveis[MAX];
     int total = 0;
+    int proximoCodigo = 1;
     int opcao;
     int i;
     int codigo;
@@ -53,6 +54,7 @@ int main()
         printf("2 - Listar imoveis\n");
         printf("3 - Buscar imovel\n");
         printf("4 - Alugar / devolver imovel\n");
+        printf("5 - Remover imovel\n");
         printf("0 - Sair\n");
         printf("Opcao: ");
         scanf("%d", &opcao);
@@ -64,7 +66,7 @@ int main()
                 break;
             }
 
-            imoveis[total].codigo = total + 1;
+            imoveis[total].codigo = proximoCodigo;
 
             printf("Endereco: ");
             scanf(" %99[^\n]", imoveis[total].endereco);
@@ -77,7 +79,8 @@ int main()
 
             imoveis[total].alugado = 0;
             total++;
-            printf("Imovel cadastrado! Codigo: %d\n", total);
+            printf("Imovel cadastrado! Codigo: %d\n", proximoCodigo);
+            proximoCodigo++;
             break;
 
         case 2:
@@ -117,6 +120,23 @@ int main()
                 imoveis[pos].alugado = 0;
                 printf("Imovel devolvido, agora esta disponivel.\n");
             }
+            break;
+
+        case 5:
+            printf("Codigo do imovel: ");
+            scanf("%d", &codigo);
+
+            pos = buscar(imoveis, total, codigo);
+            if (pos == -1) {
+                printf("Imovel nao encontrado.\n");
+                break;
+            }
+
+            for (i = pos; i < total - 1; i++) {
+                imoveis[i] = imoveis[i + 1];
+            }
+            total--;
+            printf("Imovel removido!\n");
             break;
 
         case 0:
