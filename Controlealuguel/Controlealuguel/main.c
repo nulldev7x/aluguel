@@ -11,17 +11,40 @@ struct Imovel {
     float valor;
 };
 
+void mostrar(struct Imovel im)
+{
+    printf("\nCodigo: %d\n", im.codigo);
+    printf("Endereco: %s\n", im.endereco);
+    printf("Quartos: %d\n", im.quartos);
+    printf("Aluguel: R$ %.2f\n", im.valor);
+}
+
+int buscar(struct Imovel imoveis[], int total, int codigo)
+{
+    int i;
+
+    for (i = 0; i < total; i++) {
+        if (imoveis[i].codigo == codigo) {
+            return i;
+        }
+    }
+    return -1;
+}
+
 int main()
 {
     struct Imovel imoveis[MAX];
     int total = 0;
     int opcao;
     int i;
+    int codigo;
+    int pos;
 
     do {
         printf("\n==== CADASTRO DE IMOVEIS ====\n");
         printf("1 - Cadastrar imovel\n");
         printf("2 - Listar imoveis\n");
+        printf("3 - Buscar imovel\n");
         printf("0 - Sair\n");
         printf("Opcao: ");
         scanf("%d", &opcao);
@@ -55,10 +78,19 @@ int main()
             }
 
             for (i = 0; i < total; i++) {
-                printf("\nCodigo: %d\n", imoveis[i].codigo);
-                printf("Endereco: %s\n", imoveis[i].endereco);
-                printf("Quartos: %d\n", imoveis[i].quartos);
-                printf("Aluguel: R$ %.2f\n", imoveis[i].valor);
+                mostrar(imoveis[i]);
+            }
+            break;
+
+        case 3:
+            printf("Codigo do imovel: ");
+            scanf("%d", &codigo);
+
+            pos = buscar(imoveis, total, codigo);
+            if (pos == -1) {
+                printf("Imovel nao encontrado.\n");
+            } else {
+                mostrar(imoveis[pos]);
             }
             break;
 
