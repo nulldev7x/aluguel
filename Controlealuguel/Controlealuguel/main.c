@@ -16,6 +16,7 @@ int main()
     struct Imovel imoveis[MAX];
     int total = 0;
     int opcao;
+    int i;
 
     do {
         printf("\n==== CADASTRO DE IMOVEIS ====\n");
@@ -48,7 +49,17 @@ int main()
             break;
 
         case 2:
-            printf("Listar imoveis\n");
+            if (total == 0) {
+                printf("Nenhum imovel cadastrado.\n");
+                break;
+            }
+
+            for (i = 0; i < total; i++) {
+                printf("\nCodigo: %d\n", imoveis[i].codigo);
+                printf("Endereco: %s\n", imoveis[i].endereco);
+                printf("Quartos: %d\n", imoveis[i].quartos);
+                printf("Aluguel: R$ %.2f\n", imoveis[i].valor);
+            }
             break;
 
         case 0:
