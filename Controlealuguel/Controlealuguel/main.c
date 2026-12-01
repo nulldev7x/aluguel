@@ -3,6 +3,7 @@
 #include <stdlib.h>
 
 #define MAX 50
+#define ARQUIVO "imoveis.txt"
 
 struct Imovel {
     int codigo;
@@ -69,6 +70,49 @@ int buscar(struct Imovel imoveis[], int total, int codigo)
     return -1;
 }
 
+void salvar(struct Imovel imoveis[], int total)
+{
+    FILE* arq;
+    int i;
+
+    arq = fopen(ARQUIVO, "w");
+    if (arq == NULL) {
+        printf("Erro ao salvar o arquivo!\n");
+        return;
+    }
+
+    for (i = 0; i < total; i++) {
+        fprintf(arq, "%d;%d;%.2f;%d;%s\n", imoveis[i].codigo, imoveis[i].quartos,
+            imoveis[i].valor, imoveis[i].alugado, imoveis[i].endereco);
+    }
+
+    fclose(arq);
+}
+
+int carregar(struct Imovel imoveis[], int* proximoCodigo)
+{
+    FILE* arq;
+    int total = 0;
+
+    arq = fopen(ARQUIVO, "r");
+    if (arq == NULL) {
+        return 0;
+    }
+
+    while (total < MAX && fscanf(arq, "%d;%d;%f;%d;%99[^\n]\n", &imoveis[total].codigo,
+        &imoveis[total].quartos, &imoveis[total].valor, &imoveis[total].alugado,
+        imoveis[total].endereco) == 5) {
+
+        if (imoveis[total].codigo >= *proximoCodigo) {
+            *proximoCodigo = imoveis[total].codigo + 1;
+        }
+        total++;
+    }
+
+    fclose(arq);
+    return total;
+}
+
 int main()
 {
     struct Imovel imoveis[MAX];
@@ -78,6 +122,8 @@ int main()
     int i;
     int codigo;
     int pos;
+
+    total = carregar(imoveis, &proximoCodigo);
 
     do {
         printf("\n==== CADASTRO DE IMOVEIS ====\n");
@@ -118,6 +164,7 @@ int main()
 
             imoveis[total].alugado = 0;
             total++;
+            salvar(imoveis, total);
             printf("Imovel cadastrado! Codigo: %d\n", proximoCodigo);
             proximoCodigo++;
             break;
@@ -159,6 +206,7 @@ int main()
                 imoveis[pos].alugado = 0;
                 printf("Imovel devolvido, agora esta disponivel.\n");
             }
+            salvar(imoveis, total);
             break;
 
         case 5:
@@ -175,6 +223,7 @@ int main()
                 imoveis[i] = imoveis[i + 1];
             }
             total--;
+            salvar(imoveis, total);
             printf("Imovel removido!\n");
             break;
 

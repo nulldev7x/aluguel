@@ -16,3 +16,6 @@ Release/
 *.ipch
 *.tlog
 *.log
+
+# Dados do programa
+imoveis.txt
