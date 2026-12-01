@@ -12,6 +12,37 @@ struct Imovel {
     int alugado;
 };
 
+void limparBuffer()
+{
+    int c;
+
+    do {
+        c = getchar();
+    } while (c != '\n' && c != EOF);
+}
+
+int lerInteiro()
+{
+    int n;
+
+    while (scanf("%d", &n) != 1) {
+        limparBuffer();
+        printf("Digite um numero: ");
+    }
+    return n;
+}
+
+float lerValor()
+{
+    float v;
+
+    while (scanf("%f", &v) != 1) {
+        limparBuffer();
+        printf("Digite um valor: ");
+    }
+    return v;
+}
+
 void mostrar(struct Imovel im)
 {
     printf("\nCodigo: %d\n", im.codigo);
@@ -57,7 +88,7 @@ int main()
         printf("5 - Remover imovel\n");
         printf("0 - Sair\n");
         printf("Opcao: ");
-        scanf("%d", &opcao);
+        opcao = lerInteiro();
 
         switch (opcao) {
         case 1:
@@ -72,10 +103,18 @@ int main()
             scanf(" %99[^\n]", imoveis[total].endereco);
 
             printf("Quantidade de quartos: ");
-            scanf("%d", &imoveis[total].quartos);
+            imoveis[total].quartos = lerInteiro();
+            while (imoveis[total].quartos < 0) {
+                printf("Quantidade invalida, digite de novo: ");
+                imoveis[total].quartos = lerInteiro();
+            }
 
             printf("Valor do aluguel: ");
-            scanf("%f", &imoveis[total].valor);
+            imoveis[total].valor = lerValor();
+            while (imoveis[total].valor <= 0) {
+                printf("Valor invalido, digite de novo: ");
+                imoveis[total].valor = lerValor();
+            }
 
             imoveis[total].alugado = 0;
             total++;
@@ -96,7 +135,7 @@ int main()
 
         case 3:
             printf("Codigo do imovel: ");
-            scanf("%d", &codigo);
+            codigo = lerInteiro();
 
             pos = buscar(imoveis, total, codigo);
             if (pos == -1) {
@@ -108,7 +147,7 @@ int main()
 
         case 4:
             printf("Codigo do imovel: ");
-            scanf("%d", &codigo);
+            codigo = lerInteiro();
 
             pos = buscar(imoveis, total, codigo);
             if (pos == -1) {
@@ -124,7 +163,7 @@ int main()
 
         case 5:
             printf("Codigo do imovel: ");
-            scanf("%d", &codigo);
+            codigo = lerInteiro();
 
             pos = buscar(imoveis, total, codigo);
             if (pos == -1) {
